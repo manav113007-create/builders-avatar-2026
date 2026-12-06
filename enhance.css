@@ -1,0 +1,125 @@
+/* ===== ENHANCE: fits at 100% zoom, richer ocean gradient, sea life, mobile =====
+   Loaded after style.css. Delete this file to see the original. */
+:root{--nav:60px;--r:16px;--card:linear-gradient(160deg,rgba(46,110,205,.26),rgba(8,30,86,.6))}
+body{font-size:15px;line-height:1.65;background:#05264f;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1100px}
+@keyframes twinkle{50%{opacity:.55;transform:scale(.92) rotate(8deg)}}
+@keyframes rays{0%,100%{opacity:.45;transform:translateX(-2%) skewX(-6deg)}50%{opacity:.9;transform:translateX(2%) skewX(6deg)}}
+
+/* ---- sea canvas, logo, splash mark ---- */
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.ls-mark{color:var(--glow);fill:currentColor;stroke:none;animation:twinkle 2.4s ease-in-out infinite}
+.ls-mark *{animation:none;stroke-dasharray:none}
+.brandimg{object-fit:contain;filter:drop-shadow(0 0 8px rgba(45,226,255,.5))}
+.ls-mark.brandimg,img.ls-mark{animation:none}
+
+/* ---- ocean gradient: sunlit blue -> indigo -> violet night ---- */
+.art{background:url(../assets/art.jpg) center 40%/cover no-repeat,radial-gradient(60% 50% at 50% 0,#3fc2ff,transparent 70%),linear-gradient(#0f78c8,#0a56a6 30%,#073d85 62%,#05264f)}
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:repeating-linear-gradient(100deg,transparent 0 9%,rgba(160,235,255,.1) 11%,transparent 14% 22%);animation:rays 9s ease-in-out infinite}
+.hero::after{background:linear-gradient(transparent,rgba(5,38,79,.85) 70%,#05264f)}
+.s-about{background:radial-gradient(50% 40% at 12% 8%,rgba(45,226,255,.16),transparent 70%),linear-gradient(#05264f,#063a7c 55%,#07306d)}
+.s-tracks{background:radial-gradient(45% 35% at 88% 15%,rgba(138,92,255,.16),transparent 70%),linear-gradient(#07306d,#082c68)}
+.s-time{background:radial-gradient(45% 35% at 10% 70%,rgba(45,226,255,.12),transparent 70%),linear-gradient(#082c68,#0d2866)}
+.s-judge{background:radial-gradient(45% 40% at 90% 30%,rgba(138,92,255,.2),transparent 70%),linear-gradient(#0d2866,#17235f)}
+.s-prize{background:radial-gradient(40% 30% at 50% 12%,rgba(255,178,62,.14),transparent 70%),radial-gradient(40% 35% at 10% 80%,rgba(255,111,181,.12),transparent 70%),linear-gradient(#17235f,#1b1b58)}
+.s-past{background:radial-gradient(50% 40% at 85% 20%,rgba(45,226,255,.12),transparent 70%),linear-gradient(#1b1b58,#101648)}
+.s-faq{background:radial-gradient(45% 40% at 20% 30%,rgba(255,111,181,.1),transparent 70%),linear-gradient(#101648,#070b2c)}
+.band{background:#070b2c}.band::after{background:linear-gradient(#070b2c,rgba(5,12,44,.55) 40%,rgba(3,8,32,.78) 70%,#02051a)}
+footer{background:#02051a}
+#rg,.rbg{filter:none}
+.rbg{background:linear-gradient(rgba(5,38,79,.2),#05264f 96%),url(../assets/art-sm.jpg) 50% 35%/cover,linear-gradient(#0f78c8,#073d85)}
+
+/* ---- fit at 100% zoom: hero fills exactly one screen, everything scaled down ---- */
+.hero{min-height:100svh;max-height:none;padding:calc(var(--nav) + 6px) 0 104px}
+.h1a{font-size:clamp(40px,min(8.6vw,13.5vh),104px)}
+.h1b{font-size:clamp(18px,min(3.9vw,5.6vh),46px)}
+.the{font-size:clamp(12px,1.3vw,16px)}.the i{width:clamp(40px,7vw,100px)}
+.words{margin-top:clamp(8px,1.6vh,18px);font-size:clamp(11px,1.2vw,14px)}
+.tag{margin-top:clamp(8px,1.6vh,14px);font-size:10.5px;line-height:1.6}
+.lead{font-size:clamp(16px,1.6vw,20px);margin-top:clamp(6px,1.4vh,12px);max-width:480px}
+.div{margin:clamp(10px,2vh,18px) auto clamp(12px,2.4vh,20px)}
+.badges{margin-top:clamp(10px,2vh,18px)}.badges li{font-size:10px;padding:4px 12px}
+.meta{top:calc(var(--nav) + 8px);font-size:10px}
+.hs{padding:12px 10px;gap:12px}.hs svg{width:32px;height:32px}.hs b{font-size:clamp(18px,1.8vw,22px)}.hs span{font-size:9.5px}
+.hud{bottom:clamp(12px,2vh,24px);width:min(980px,calc(100% - 40px))}
+.btn{padding:10px 22px;font-size:11.5px;min-height:42px}.btn.big{padding:13px 28px;font-size:12px}
+.logo{font-size:13px}.logo svg{width:38px;height:38px}
+nav a{padding:8px 13px;font-size:11.5px}
+.sec{padding:clamp(56px,7vw,92px) 0}
+.sh{margin-bottom:clamp(28px,3.6vw,44px)}.sh h2{font-size:clamp(24px,3.4vw,38px);margin-bottom:12px}
+.subh{margin:48px 0 18px}
+.atext p{font-size:15px;line-height:1.75}.atext p:first-child{font-size:clamp(17px,1.7vw,20px)}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tcard{padding:20px;min-height:160px}.tcard h3{font-size:18px}
+.pod:nth-child(1){min-height:180px}.pod:nth-child(2){min-height:230px}.pod:nth-child(3){min-height:155px}
+.band{padding:clamp(64px,8vw,110px) 0}.band h2{font-size:clamp(28px,5vw,48px)}
+footer{padding:48px 0 24px}
+@media(max-height:640px) and (min-width:700px){.lead,.badges,.div{display:none}}
+
+/* ---- depth gauge (reference-style dive HUD) + mobile CTA ---- */
+#gauge{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:34;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border:1px solid var(--line);border-radius:99px;background:rgba(3,20,56,.55);backdrop-filter:blur(10px);font:500 10px var(--mono);letter-spacing:.08em;color:var(--soft);pointer-events:none}
+#gm{color:#fff;font-size:11px}
+#gz{writing-mode:vertical-rl;text-transform:uppercase;letter-spacing:.2em;color:var(--glow);font-size:9.5px}
+#gf{position:relative;display:block;width:2px;height:90px;background:rgba(45,226,255,.18);border-radius:2px}
+#gf::after{content:"";position:absolute;left:-3px;top:calc(var(--p,0)*100% - 4px);width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+#mcta{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:36;display:none;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .35s,transform .45s var(--ease),visibility .35s,box-shadow .35s}
+#mcta.show{opacity:1;visibility:visible;transform:none;box-shadow:0 10px 30px rgba(45,226,255,.35)}
+
+/* ---- registration portal ---- */
+.rhero{padding:calc(var(--nav) + clamp(18px,3vw,36px)) 0 clamp(18px,3vw,30px)}
+.t2{font-size:clamp(28px,4.4vw,46px)}
+.rcard{padding:clamp(18px,2.4vw,28px);border-radius:20px}
+.rcard>h3{font-size:clamp(17px,2vw,20px);margin-bottom:14px}
+.rgrid{grid-template-columns:minmax(0,1fr) 340px}
+.seg{max-width:100%}.seg button{min-width:56px;padding:9px 14px}
+.rside .btn{min-height:44px}
+#copyDet{display:inline-flex}
+.fld input{font-size:16px}
+
+/* ---- mobile ---- */
+@media(max-width:1180px){#gauge{right:8px}}
+@media(max-width:820px){
+  body{font-size:15px}
+  #gauge{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:12px;right:auto;translate:none;flex-direction:row;padding:7px 12px}
+  #gz,#gf{display:none}
+  #mcta{display:inline-flex}
+  #toTop{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px}
+  .hero{padding:calc(var(--nav) + 4px) 0 168px}
+  .h1a{font-size:clamp(38px,min(13vw,12vh),80px)}.h1b{font-size:clamp(16px,min(5vw,4.6vh),30px)}
+  .lead{font-size:16px}.badges{display:none}
+  .meta{display:none}
+  .hud{bottom:10px}.hs{padding:9px 8px;gap:8px}.hs svg{width:26px;height:26px}.hs b{font-size:17px}.hs span{font-size:8.5px;letter-spacing:.1em}
+  .sec{padding:56px 0}
+  .tabs{margin-bottom:24px}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .tcard,.spot{min-height:0}
+  footer{padding-bottom:84px}
+}
+@media(max-width:600px){
+  .tag{font-size:9.5px;letter-spacing:.14em}
+  .btn,.tab,.chip{min-height:44px}
+  .seg{display:flex;width:100%}.seg button{flex:1;min-width:0;padding:10px 4px;font-size:12px;letter-spacing:.02em}
+  .rcard{border-radius:18px}
+  .rhero .phase{font-size:12px}
+}
+@media(max-width:820px) and (max-height:640px){.hero{padding-bottom:150px}.lead,.div{display:none}}
+
+/* ===== AVATAR WORLD: logo-only brand, art as a living backdrop, bioluminescent palette ===== */
+@keyframes bob{50%{transform:translateY(-6px)}}
+.logo{border:0;padding-right:0;gap:0}.logo span{display:none}
+.logo svg,.logo .brandimg{width:46px;height:46px}
+footer .logo svg,footer .logo .brandimg{width:56px;height:56px}
+.ls-mark,img.ls-mark{width:clamp(96px,22vw,140px);height:auto;margin:0 0 6px}
+img.ls-mark{animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(45,226,255,.8))}
+.ls-dive{font:500 11px var(--mono);letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;color:var(--soft);opacity:0;animation:fadeUp .8s var(--ease) .5s forwards}
+body{background:#020b1f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../assets/art-sm.jpg) center/cover;opacity:.5}
+.hero::after{background:linear-gradient(transparent,rgba(3,22,56,.85) 70%,rgba(3,22,56,.92))}
+.s-about{background:radial-gradient(50% 40% at 12% 8%,rgba(45,226,255,.16),transparent 70%),linear-gradient(rgba(3,22,56,.92),rgba(4,36,84,.8))}
+.s-tracks{background:radial-gradient(45% 35% at 88% 15%,rgba(138,92,255,.18),transparent 70%),linear-gradient(rgba(4,36,84,.8),rgba(5,32,78,.84))}
+.s-time{background:radial-gradient(45% 35% at 10% 70%,rgba(45,226,255,.13),transparent 70%),linear-gradient(rgba(5,32,78,.84),rgba(9,28,78,.86))}
+.s-judge{background:radial-gradient(45% 40% at 90% 30%,rgba(138,92,255,.22),transparent 70%),linear-gradient(rgba(9,28,78,.86),rgba(20,26,88,.86))}
+.s-prize{background:radial-gradient(40% 30% at 50% 12%,rgba(255,178,62,.14),transparent 70%),radial-gradient(40% 35% at 10% 80%,rgba(255,111,181,.13),transparent 70%),linear-gradient(rgba(20,26,88,.86),rgba(26,22,84,.88))}
+.s-past{background:radial-gradient(50% 40% at 85% 20%,rgba(45,226,255,.13),transparent 70%),linear-gradient(rgba(26,22,84,.88),rgba(14,20,70,.88))}
+.s-faq{background:radial-gradient(45% 40% at 20% 30%,rgba(255,111,181,.11),transparent 70%),linear-gradient(rgba(14,20,70,.88),rgba(5,9,38,.94))}
+@media(max-width:600px){.logo svg,.logo .brandimg{width:42px;height:42px}}
