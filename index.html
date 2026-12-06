@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020b1f">
+<meta name="description" content="Builders Challenge: a cryptography and blockchain innovation challenge for students, by RBU × Blockchain.">
+<title>Builders Challenge | Cryptography &amp; Blockchain Innovation Challenge</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/art.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/enhance.css">
+<noscript><style>#loader{display:none}.hi,.rv,.sh{opacity:1!important;transform:none!important;filter:none!important;translate:none!important}.rv{translate:none!important}#register{display:none}</style></noscript>
+</head>
+<body>
+<!--
+ CODE MAP
+  js/config.js   : ALL text, numbers, dates and the Loophouse link (start here)
+  index.html     : structure. Search: SPLASH | NAVBAR | HERO | ABOUT | TRACKS | TIMELINE | JUDGING | PRIZES | CHAIN | FAQ | FINAL CTA | REGISTER PAGE | FOOTER
+  css/style.css  : every style, one numbered block per part
+  js/main.js     : builds sections, nav, tracks popup, countdown, register flow, animations
+  assets/art.jpg : hero + scenery art. Replace it to change the look.
+-->
+
+<!-- ===== SPLASH ===== -->
+<div id="loader" role="status" aria-label="Loading Builders Challenge">
+  <div class="ls-bg"></div>
+  <div class="ls-c">
+    <svg class="ls-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+    <p class="ls-dive">Diving in…</p>
+    <i class="ls-line"></i>
+  </div>
+  <button id="lskip" type="button">Skip</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2de2ff"/><stop offset="1" stop-color="#4d7bff"/></linearGradient>
+<symbol id="mark" viewBox="0 0 64 64"><g fill="currentColor"><path d="M32 3l5.8 21.2L59 30l-21.2 5.8L32 57l-5.8-21.2L5 30l21.2-5.8z"/><path d="M52 6l1.6 4.4L58 12l-4.4 1.6L52 18l-1.6-4.4L46 12l4.4-1.6z" opacity=".8"/><circle cx="11" cy="50" r="2.2" opacity=".7"/><circle cx="54" cy="52" r="1.6" opacity=".6"/><circle cx="9" cy="14" r="1.4" opacity=".6"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cube" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4l16 9v18L24 44 8 31V13z"/><path d="M8 13l16 9 16-9M24 22v22"/></g></symbol>
+<symbol id="people" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4l17 10v20L24 44 7 34V14z"/><circle cx="24" cy="24" r="5"/><circle cx="24" cy="10" r="2.400"/><circle cx="36" cy="17" r="2.400"/><circle cx="36" cy="31" r="2.400"/><circle cx="24" cy="38" r="2.400"/><circle cx="12" cy="31" r="2.400"/><circle cx="12" cy="17" r="2.400"/><path d="M24 19v-6.600M28.500 21.500l5.500-3.200M28.500 26.500l5.500 3.200M24 29v6.600M19.500 26.500L14 29.700M19.500 21.500L14 18.300"/></g></symbol>
+<symbol id="bolt" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 38C8 22 18 8 40 8c1 22-10 32-26 30"/><path d="M10 38c6-8 12-14 22-20M22 30l-1 8M28 24l5 1"/></g></symbol>
+<symbol id="trophy" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h20v14a10 10 0 01-20 0zM14 11H7v3a7 7 0 007 7M34 11h7v3a7 7 0 01-7 7M24 30v7M16 43h16M19 37h10"/></g></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- ===== NAVBAR ===== -->
+<header id="top"><div class="wrap bar">
+  <a class="logo" href="#home" aria-label="Builders Challenge, home"><svg width="44" height="44"><use href="#mark"/></svg></a>
+  <nav id="nav" aria-label="Main"></nav>
+  <a class="btn star hbtn" href="#register"><span>Register now</span><svg class="ar"><use href="#arrow"/></svg></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</div><div id="prog" aria-hidden="true"></div></header>
+
+<main id="home">
+<!-- ===== HERO ===== -->
+<section class="hero" data-zone="Surface">
+  <div class="art" id="art" aria-hidden="true"></div>
+  <canvas id="plank" aria-hidden="true"></canvas>
+  <div class="meta wrap hi" style="--i:7"><span data-cfg="hashtag"></span><span data-cfg="org"></span></div>
+  <div class="heroText">
+    <p class="the hi" style="--i:0"><i></i>THE<i></i></p>
+    <h1 class="hi" style="--i:1"><span class="h1a">Builders</span><span class="h1b">Challenge</span></h1>
+    <p class="words hi" style="--i:2" id="heroWords"></p>
+    <p class="tag hi" style="--i:3" data-cfg="tagline"></p>
+    <p class="lead hi" style="--i:4" data-cfg="lead"></p>
+    <i class="div hi" style="--i:4" aria-hidden="true"></i>
+    <div class="cta hi" style="--i:5"><a class="btn star big" href="#register"><span class="shiny">Register now</span><svg class="ar"><use href="#arrow"/></svg></a><a class="btn ghost big" href="#about"><span>Learn more</span></a></div>
+    <ul class="badges hi" style="--i:6" id="badges"></ul>
+  </div>
+  <!-- ===== STATS ===== -->
+  <div class="hud hi" style="--i:8" id="stats"></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="sec s-about" id="about" data-zone="Sunlit waters"><div class="wrap">
+  <div class="sh" data-sec="about"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="about2">
+    <div class="atext rv" id="aboutText"></div>
+    <div class="flow" id="flow"></div>
+  </div>
+  <div class="why" id="whyGrid"></div>
+  <div class="topics rv" id="topics" aria-label="Topics"></div>
+</div></section>
+
+<!-- ===== TRACKS ===== -->
+<section class="sec s-tracks" id="tracks" data-zone="Floating isles"><div class="wrap">
+  <div class="sh" data-sec="tracks"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Track categories"></div>
+  <div class="tgrid" id="trackGrid"></div>
+</div></section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="sec s-time" id="timeline" data-zone="The reef"><div class="wrap">
+  <div class="sh" data-sec="timeline"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="cd" id="cd"></div>
+  <ol class="tl" id="tlList"></ol>
+</div></section>
+
+<!-- ===== JUDGING ===== -->
+<section class="sec s-judge" id="judging" data-zone="Open waters"><div class="wrap">
+  <div class="sh" data-sec="judging"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="jwrap">
+    <div class="crit rv" id="crit"></div>
+    <div class="panel rv"><span class="ic"><svg width="30" height="30"><use href="#people"/></svg></span><h3>Mentors &amp; judges</h3><p data-cfg="mentorsNote"></p><a class="btn" href="#register"><span>Register for updates</span><svg class="ar"><use href="#arrow"/></svg></a></div>
+  </div>
+</div></section>
+
+<!-- ===== PRIZES + RESOURCES ===== -->
+<section class="sec s-prize" id="prizes" data-zone="Deep glow"><div class="wrap">
+  <div class="sh" data-sec="prizes"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="podium" id="podium"></div>
+  <div class="perks" id="perks"></div>
+  <div id="resources"><h3 class="subh">Resources</h3><div class="rows" id="resGrid"></div></div>
+</div></section>
+
+<!-- ===== CHAIN OF EVENTS ===== -->
+<section class="sec s-past" id="past" data-zone="The trench"><div class="wrap">
+  <div class="sh" data-sec="past"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="chain rv" id="chain">
+    <div class="blk"><small>Step 1</small><h3>Register</h3><p>Sign up before registration closes.</p><code class="hash">0x…</code></div>
+    <div class="blk"><small>Step 2</small><h3>Build</h3><p>Work on your project during the event.</p><code class="hash">0x…</code></div>
+    <div class="blk"><small>Step 3</small><h3>Demo</h3><p>Show what you made to the judges.</p><code class="hash">0x…</code></div>
+    <div class="blk"><small>Step 4</small><h3>Results</h3><p>Winners get announced at the end.</p><code class="hash">0x…</code></div>
+  </div>
+  <div class="miner rv">
+    <h3>Try mining a block</h3>
+    <p class="mhint">Type anything and press Mine. It keeps trying numbers until the hash starts with 00. Change a single letter and the hash comes out completely different.</p>
+    <div class="mrow"><input id="minerIn" type="text" value="Builders Challenge" maxlength="40" autocomplete="off" aria-label="Text to hash"><button id="minerBtn" class="btn" type="button"><span>Mine</span></button></div>
+    <code class="mout" id="minerOut">hash will show up here</code>
+    <p class="mstat" id="minerStat" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec s-faq" id="faq" data-zone="The abyss"><div class="wrap">
+  <div class="sh" data-sec="faq"><span class="depth"></span><h2></h2><p></p></div>
+  <div class="faqwrap"><div id="faqList"></div><aside class="help rv"><h3>Need help?</h3><p>Write to the organizers and we will get back to you.</p><a class="mail" id="mailLink" href="#"></a><div class="soc" id="soc"></div></aside></div>
+</div></section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="band"><div class="wrap rv"><h2 data-cfg="finalTitle"></h2><p data-cfg="finalText"></p><div class="glowbox"><a class="btn star big" href="#register"><span>Register now</span><svg class="ar"><use href="#arrow"/></svg></a><a class="btn ghost big lh" target="_blank" rel="noopener" href="#register"><span>Open Loophouse</span><svg class="ar"><use href="#arrow"/></svg></a></div></div></section>
+</main>
+
+<!-- ===== REGISTER PAGE ===== -->
+<main id="register" hidden>
+<section class="rhero">
+  <div class="rbg" aria-hidden="true"></div>
+  <div class="wrap rhin">
+    <a class="back" href="#home"><svg class="ar" style="rotate:180deg"><use href="#arrow"/></svg>Back to site</a>
+    <span class="depth">Registration</span>
+    <h1 class="t2" data-cfg="regTitle"></h1>
+    <p class="intro" data-cfg="regIntro"></p>
+    <ol class="phase" id="phase" aria-label="Registration progress">
+      <li data-p="0"><b>1</b><span>Get ready</span></li>
+      <li data-p="1"><b>2</b><span>Register on Loophouse</span></li>
+      <li data-p="2"><b>3</b><span>Confirm here</span></li>
+    </ol>
+    <div class="cd" id="cd2"></div>
+  </div>
+</section>
+<div class="wrap regwrap">
+  <div id="regFlow" class="rgrid">
+    <div class="rmain">
+      <article class="rcard rv"><h3><b>1</b> Are you eligible?</h3><ul class="ticks" id="elig"></ul></article>
+      <article class="rcard rv"><h3><b>2</b> Keep these ready</h3><ul class="checks" id="checks"></ul></article>
+      <article class="rcard rv"><h3><b>3</b> Your details</h3>
+        <p class="small hint">Saved only on this device. Use it to copy your details into Loophouse, where your real registration happens.</p>
+        <div class="fld"><input id="fName" type="text" maxlength="40" autocomplete="name" placeholder=" "><label for="fName">Full name</label><i></i></div>
+        <div class="fld"><input id="fCollege" type="text" maxlength="60" autocomplete="organization" placeholder=" "><label for="fCollege">College / institution</label><i></i></div>
+        <fieldset class="seg-wrap"><legend>Year of study</legend><div class="seg" id="teamSeg" role="radiogroup" aria-label="Year of study"></div></fieldset>
+        <fieldset class="seg-wrap"><legend>Your track</legend><div class="chips" id="trackPick"></div></fieldset>
+      </article>
+      <article class="rcard rv"><h3><b>4</b> Challenge rules</h3><ul class="ticks" id="rules"></ul></article>
+      <article class="rcard rv"><h3><b>5</b> How registration works</h3><ol class="stepper" id="stepper"></ol></article>
+      <article class="rcard rv"><h3>Registration questions</h3><div id="regFaq"></div></article>
+    </div>
+    <aside class="rside"><div class="rcard glow">
+      <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="bg"/><circle cx="40" cy="40" r="34" class="fg" id="ringFg"/></svg><b id="ringTxt">0/4</b></div>
+      <h3>Register on Loophouse</h3>
+      <ul class="kit" id="kit"></ul>
+      <p class="small" id="trackNote">Tick the checklist as you get ready.</p>
+      <a class="btn solid big lh full" target="_blank" rel="noopener" href="#register"><span>Open Loophouse</span><svg class="ar"><use href="#arrow"/></svg></a>
+      <button class="btn ghost" id="copyBtn" type="button"><span>Copy registration link</span></button>
+      <button class="btn ghost" id="copyDet" type="button"><span>Copy my details</span></button>
+      <p class="small warn" id="lhNote" hidden>The Loophouse link has not been added yet. Add it in js/config.js.</p>
+      <hr>
+      <p class="small">Done on Loophouse? Come back and confirm.</p>
+      <button class="btn" id="doneBtn" type="button"><span>I’ve registered</span></button>
+      <p class="small">Questions? <a id="mailLink2" href="#"></a></p>
+    </div></aside>
+  </div>
+  <div id="thanks" hidden>
+    <svg class="okring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><path d="M26 41l10 10 19-21"/></svg>
+    <h2 class="thx" data-cfg="thanksTitle"></h2>
+    <p class="who" id="thxName"></p>
+    <p class="intro" data-cfg="thanksText"></p>
+    <p class="small" id="thxTrack"></p>
+    <ol class="next" id="nextSteps"></ol>
+    <div class="glowbox"><a class="btn solid" id="waShare" target="_blank" rel="noopener" href="#register"><span>Share on WhatsApp</span><svg class="ar"><use href="#arrow"/></svg></a><a class="btn ghost" id="commBtn" target="_blank" rel="noopener" href="#register"><span>Join the community</span><svg class="ar"><use href="#arrow"/></svg></a><a class="btn ghost" href="#home"><span>Back to home</span></a></div>
+    <p class="small"><a href="#register" id="undo">Not registered yet? Go back</a></p>
+  </div>
+</div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer><div class="wrap fgrid">
+  <div><a class="logo" href="#home" aria-label="Builders Challenge, home"><svg width="40" height="40"><use href="#mark"/></svg></a><p class="small" data-cfg="tagline"></p></div>
+  <div><h4>Explore</h4><div id="fLinks"></div></div>
+  <div><h4>Contact</h4><a id="mailLink3" href="#"></a><div class="soc" id="soc2"></div></div>
+  <div class="fbase"><span data-cfg="hashtag"></span> · <span data-cfg="org"></span> · Registration on Loophouse</div>
+</div></footer>
+
+<button id="toTop" type="button" aria-label="Back to top"><svg class="ar" style="rotate:-90deg"><use href="#arrow"/></svg></button>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="gauge" aria-hidden="true"><b id="gm">0 m</b><i id="gf"></i><span id="gz">Surface</span></div>
+<a id="mcta" class="btn solid" href="#register"><span>Register now</span></a>
+<div id="sparks" aria-hidden="true"></div>
+
+<dialog id="trackDlg" aria-label="Track details"><div class="dlg"><button class="x" id="dlgX" aria-label="Close">✕</button><div id="dlgBody"></div></div></dialog>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sea.js"></script>
+</body>
+</html>
