@@ -19,45 +19,7 @@
   const pop = (x, y, n) => { for (let i = 0; i < n; i++) bub.push({ x: x + R(-8, 8), y: y + R(-8, 8), r: R(1.5, 5), v: R(.6, 1.6), p: R(0, 6), w: .5, tmp: 1 }); };
 
   /* fish */
-  const mkF = o => { const d = Math.random() < .5 ? 1 : -1, z = R(.45, 1), y = R(70, H - 70);
-    return Object.assign({ x: R(0, W), y, base: y, vx: d * R(.5, 1.4) * z, dir: d, size: R(9, 17) * z, z, ph: R(0, 6.3), pal: PAL[(Math.random() * PAL.length) | 0], a: .5 + .4 * z, tilt: 0, amp: R(8, 28), fr: R(.006, .014) }, o || {}); };
-  const fish = Array.from({ length: small ? 4 : 8 }, () => mkF());
-  for (let s = 0; s < (small ? 1 : 2); s++) { /* small schools: followers hold formation behind a leader */
-    const L = mkF({ size: 9, z: .7, a: .8 }); fish.push(L);
-    for (let i = 1; i < 6; i++) fish.push({ lead: L, ox: -i * 20, oy: R(-16, 16), x: L.x, y: L.y, dir: L.dir, size: 7 + R(0, 2), a: .75, ph: R(0, 6), pal: L.pal, tilt: 0 });
-  }
-  const pilot = mkF({ x: W / 2, y: H / 2, vx: 0, vy: 0, size: 19, a: 1, pal: PAL[1], z: 1 });
-  const crew = [0, 1, 2].map(i => mkF({ x: W / 2, y: H / 2, vx: 0, size: 11 - i * 1.5, a: .95, pal: PAL[i % 2 ? 0 : 3] }));
-
-  function drawFish(f) {
-    const s = f.size, w = Math.sin(f.ph) * .4;
-    cx.save(); cx.translate(f.x, f.y); cx.rotate(f.tilt); cx.scale(f.dir, 1); cx.globalAlpha = f.a;
-    const g = cx.createLinearGradient(0, -s * .5, 0, s * .5); g.addColorStop(0, f.pal[0]); g.addColorStop(1, f.pal[1]); cx.fillStyle = g;
-    cx.beginPath(); cx.moveTo(-s * .5, 0); cx.lineTo(-s * 1.1, -s * .4 + w * s * .5); cx.quadraticCurveTo(-s * .85, w * s * .5, -s * 1.1, s * .4 + w * s * .5); cx.closePath(); cx.fill(); /* tail */
-    cx.beginPath(); cx.moveTo(.95 * s, 0); cx.bezierCurveTo(.5 * s, -.58 * s, -.3 * s, -.5 * s, -.55 * s, -.05 * s); cx.bezierCurveTo(-.3 * s, .5 * s, .5 * s, .58 * s, .95 * s, 0); cx.fill(); /* body */
-    cx.beginPath(); cx.moveTo(.2 * s, -.45 * s); cx.lineTo(-.25 * s, -.8 * s - w * s * .15); cx.lineTo(-.35 * s, -.38 * s); cx.fill(); /* fin */
-    cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(.55 * s, -.12 * s, Math.max(1.2, s * .13), 0, 6.3); cx.fill();
-    cx.fillStyle = '#021433'; cx.beginPath(); cx.arc(.58 * s, -.12 * s, Math.max(.7, s * .06), 0, 6.3); cx.fill();
-    cx.restore();
-  }
-  function swim(f) {
-    if (f.lead) { const l = f.lead; f.x += (l.x + f.ox * l.dir - f.x) * .08; f.y += (l.y + f.oy - f.y) * .08; f.dir = l.dir; f.tilt = l.tilt; f.ph += .22; return; }
-    const y0 = f.y; f.x += f.vx; f.ph += .12 + Math.abs(f.vx) * .05;
-    if (P.on) { const dx = f.x - P.x, dy = f.y - P.y, d = Math.hypot(dx, dy); if (d < 120 && d > 1) f.base = clamp(f.base + dy / d * 1.6, 40, H - 40); } /* scatter from the cursor */
-    f.y = f.base + Math.sin(f.x * f.fr) * f.amp; f.tilt = clamp(Math.atan2((f.y - y0) * f.dir, Math.abs(f.vx) + .01), -.6, .6);
-    if ((f.dir > 0 && f.x > W + 90) || (f.dir < 0 && f.x < -90)) { f.x = f.dir > 0 ? -80 : W + 80; f.base = R(70, H - 70); }
-  }
-  function swimPilot() {
-    let tx = P.x, ty = P.y;
-    if (!P.on || P.idle > 420) { tx = W / 2 + Math.sin(t * .004) * W * .36; ty = H * .5 + Math.sin(t * .0063) * H * .28; }
-    const dx = tx - pilot.x, dy = ty - pilot.y, d = Math.hypot(dx, dy) || 1, sp = Math.min(5.5, d * .06);
-    pilot.vx += (dx / d * sp - pilot.vx) * .06; pilot.vy = (pilot.vy || 0) + (dy / d * sp - (pilot.vy || 0)) * .06;
-    pilot.x += pilot.vx; pilot.y += pilot.vy; if (Math.abs(pilot.vx) > .3) pilot.dir = pilot.vx > 0 ? 1 : -1;
-    pilot.tilt = clamp(Math.atan2(pilot.vy * pilot.dir, Math.abs(pilot.vx) + .6), -.7, .7); pilot.ph += .12 + Math.hypot(pilot.vx, pilot.vy) * .08;
-    if (Math.random() < .03) pop(pilot.x + pilot.dir * 18, pilot.y - 4, 1);
-    let L = pilot; crew.forEach(f => { const gx = L.x - L.dir * 28, gy = L.y + 6, vx = (gx - f.x) * .07; f.x += vx; f.y += (gy - f.y) * .07; if (Math.abs(vx) > .2) f.dir = vx > 0 ? 1 : -1; f.tilt = clamp(((gy - f.y) * .07) * f.dir * .2, -.5, .5); f.ph += .2; L = f; });
-  }
-
+ 
   /* input: mouse follows, touch darts to the tap */
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; P.x = e.clientX; P.y = e.clientY; P.on = true; P.idle = 0; }, { passive: true });
   addEventListener('pointerdown', e => { P.x = e.clientX; P.y = e.clientY; P.on = true; P.idle = 0; pop(e.clientX, e.clientY, small ? 5 : 8); }, { passive: true });
